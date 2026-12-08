@@ -1,0 +1,37 @@
+{
+  "info": {
+    "name": "CPIT-405 Lab 7 — Unsplash",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Set UNSPLASH_ACCESS_KEY in your local Postman environment before sending this request."
+  },
+  "item": [
+    {
+      "name": "Search photos — Makkah",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Client-ID {{UNSPLASH_ACCESS_KEY}}","type":"text"}],
+        "url": {
+          "raw": "https://api.unsplash.com/search/photos?query=Makkah&per_page=12",
+          "protocol": "https",
+          "host": ["api","unsplash","com"],
+          "path": ["search","photos"],
+          "query": [{"key":"query","value":"Makkah"},{"key":"per_page","value":"12"}]
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Search succeeded', () => pm.response.to.have.status(200));",
+            "pm.test('Search returned photos', () => {",
+            "  const data = pm.response.json();",
+            "  pm.expect(data.results).to.be.an('array').that.is.not.empty;",
+            "  pm.expect(data.results[0].urls.small).to.be.a('string');",
+            "});"
+          ]
+        }
+      }]
+    }
+  ]
+}

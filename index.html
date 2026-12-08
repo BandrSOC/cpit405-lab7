@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unsplash Photo Search | CPIT-405 Lab 7</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Unsplash photo search</h1>
+    <form id="search" role="search">
+      <label for="query">Search photos</label>
+      <div class="controls">
+        <input id="query" type="search" value="Makkah" placeholder="City, subject, or place" required>
+        <button type="submit" value="xhr">Search using XHR</button>
+        <button type="submit" value="promise">Fetch with promises</button>
+        <button type="submit" value="async">Fetch with async/await</button>
+      </div>
+    </form>
+    <details id="connection">
+      <summary>Connect to Unsplash</summary>
+      <label for="key">Unsplash Access Key</label>
+      <input id="key" type="password" placeholder="Paste Access Key" autocomplete="off" spellcheck="false">
+      <p>The key stays in this page’s memory and goes only to Unsplash. Reloading clears it.
+        <a href="https://unsplash.com/oauth/applications">Manage your Unsplash apps</a>
+      </p>
+    </details>
+    <section aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Featured photos · Makkah</h2>
+      <p id="status" role="status"></p>
+      <div id="gallery"></div>
+    </section>
+  </main>
+</body>
+</html>
