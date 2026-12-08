@@ -8,9 +8,7 @@ const methods = {
 const gallery = document.querySelector("#gallery");
 const title = document.querySelector("#gallery-title");
 const status = document.querySelector("#status");
-const keyField = document.querySelector("#key");
 const queryField = document.querySelector("#query");
-const connection = document.querySelector("#connection");
 let activeRequest;
 
 // This opening collection is independent of the live API search.
@@ -64,14 +62,6 @@ document.querySelector("#search").addEventListener("submit", async event => {
     queryField.focus();
     return;
   }
-  const key = keyField.value.trim();
-  if (!key) {
-    connection.open = true;
-    status.textContent = "Enter your Unsplash Access Key, then choose a search method.";
-    keyField.focus();
-    return;
-  }
-  connection.open = false;
   const method = methods[event.submitter?.value || "xhr"];
   const controller = new AbortController();
   activeRequest = controller;
@@ -81,10 +71,9 @@ document.querySelector("#search").addEventListener("submit", async event => {
   gallery.replaceChildren();
   gallery.setAttribute("aria-busy", "true");
   try {
-    const result = await method.search(searchUrl(query), {
-      headers: { Authorization: "Client-ID " + key }, signal: controller.signal
-    });
+    const result = await method.search(searchUrl(query), { signal: controller.signal });
     if (activeRequest !== controller) return;
+    if (result?.error) throw new Error(result.error);
     if (!Array.isArray(result?.results)) throw new Error("Unsplash returned an unexpected response.");
     showPhotos(result.results);
     status.textContent = result.results.length

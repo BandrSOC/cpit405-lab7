@@ -1,14 +1,13 @@
-const endpoint = "https://api.unsplash.com/search/photos";
+const endpoint = "https://script.google.com/macros/s/AKfycbyn0BPsnC31GTotKTzPGkmaDeLhUVlblJY_b1MC3PhHy26km6c5SnurfPgTk7TI8JMz/exec";
 
 export function searchUrl(query) {
   const url = new URL(endpoint);
-  url.search = new URLSearchParams({ query, per_page: "12" });
+  url.searchParams.set("query", query);
   return url;
 }
 
 function checkStatus(status) {
-  if (status === 401) throw new Error("Unsplash rejected the Access Key. Check it under Connect to Unsplash.");
-  if (status === 403 || status === 429) throw new Error("Unsplash denied the request. Check your app’s permissions and hourly request limit.");
+  if (status === 403 || status === 429) throw new Error("Search is temporarily unavailable. Please try again later.");
   if (status < 200 || status >= 300) throw new Error("Unsplash returned HTTP " + status + ". Try again later.");
 }
 
@@ -16,7 +15,6 @@ export function searchXHR(url, options) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("GET", url);
-    xhr.setRequestHeader("Authorization", options.headers.Authorization);
     xhr.responseType = "json";
     xhr.onload = () => {
       try {
